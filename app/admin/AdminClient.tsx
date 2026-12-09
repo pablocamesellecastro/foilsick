@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { supabase } from "@/lib/server/supabaseClient";
+import Image from "next/image";
 
 interface Product {
   id: string;
@@ -333,8 +334,14 @@ export default function AdminClient({ products }: Props) {
                   key={product.id}
                   className="hover:bg-gray-50 transition-colors"
                 >
-                  <td className="px-6 py-4 whitespace-nowrap font-medium text-gray-900">
-                    {product.name}
+                  <td className="flex flex-row items-center px-6 py-4 whitespace-nowrap font-medium text-gray-900">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      width={48}
+                      height={48}
+                    ></Image>
+                    <p className="p-5">{product.name}</p>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-black font-semibold">
                     ${product.price}
@@ -371,7 +378,7 @@ export default function AdminClient({ products }: Props) {
       </section>
 
       {editingProduct && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur">
           <div className="bg-white rounded-xl p-6 w-full max-w-lg shadow-xl">
             <h2 className="text-xl font-semibold mb-4 text-black">
               Editar producto
@@ -383,10 +390,12 @@ export default function AdminClient({ products }: Props) {
                   Imagen del producto
                 </label>
 
-                <img
+                <Image
                   src={imagePreview || editingProduct.image}
                   alt={editingProduct.name}
                   className="w-32 h-32 object-cover rounded-lg border border-gray-300"
+                  width={48}
+                  height={48}
                 />
 
                 <input
